@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CS Calc App">
+    <title>MSc Computer Science Report &amp; App Setup — Computational Calculator Suite</title>
+
+    <!-- Tailwind CSS v4.3.5 Play CDN (Verified Active URL) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.min.js"></script>
+
+    <!-- Fallback Static CSS (Ensures full styling even if offline or CDN is blocked) -->
+    <style>
+        :root {
+            --bg-body: #f4f7fb;
+            --bg-gradient: linear-gradient(180deg, #eef3f9 0%, #f4f7fb 100%);
+            --bg-surface: #ffffff;
+            --bg-surface-2: #f8fafd;
+            --bg-input: #f1f5fb;
+            --border-color: #dce4f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.1);
+            --cyan: #0891b2;
+            --emerald: #059669;
+            --emerald-soft: rgba(5, 150, 105, 0.11);
+            --amber: #d97706;
+            --amber-soft: rgba(217, 119, 6, 0.11);
+            --purple: #7c3aed;
+            --purple-soft: rgba(124, 58, 237, 0.11);
+            --shadow-lg: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #090d16;
+            --bg-gradient: linear-gradient(180deg, #090d16 0%, #0d1322 100%);
+            --bg-surface: #111827;
+            --bg-surface-2: #1a2333;
+            --bg-input: #0b111e;
+            --border-color: #243044;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-soft: rgba(99, 102, 241, 0.16);
+            --cyan: #06b6d4;
+            --emerald: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.14);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.15);
+            --purple: #a855f7;
+            --purple-soft: rgba(168, 85, 247, 0.16);
+            --shadow-lg: 0 20px 35px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 12.5px;
+        }
+
+        /* Fallback Structural Classes so Page Always Renders Cleanly Offline */
+        .site-header {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            padding: 12px 24px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .report-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+            scroll-margin-top: 88px;
+        }
+
+        .sec-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .sec-badge {
+            background: var(--accent);
+            color: #ffffff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+        }
+
+        .btn-ui {
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface-2);
+            color: var(--text-primary);
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-ui:hover { border-color: var(--accent); }
+
+        .btn-ui-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-ui-primary:hover { background: var(--accent-hover); }
+
+        .mod-tab-btn, .setup-tab-btn {
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .mod-tab-btn:hover, .setup-tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .mod-tab-btn.active, .setup-tab-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .code-block {
+            background: #090d16;
+            color: #f1f5f9;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            border-radius: 12px;
+            padding: 14px 16px;
+            overflow-x: auto;
+            border: 1px solid #243044;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .code-block code {
+            background: transparent;
+            border: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        @media print {
+            header, .no-print { display: none !important; }
+            .report-card { box-shadow: none !important; break-inside: avoid; }
+        }
+    </style>
+
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+        @theme {
+            --color-body: var(--bg-body);
+            --color-surface: var(--bg-surface);
+            --color-surface-alt: var(--bg-surface-2);
+            --color-input: var(--bg-input);
+            --color-border-main: var(--border-color);
+            --color-ink: var(--text-primary);
+            --color-ink-secondary: var(--text-secondary);
+            --color-ink-muted: var(--text-muted);
+            --color-accent: var(--accent);
+            --color-accent-hover: var(--accent-hover);
+            --color-accent-soft: var(--accent-soft);
+            --color-cyan-brand: var(--cyan);
+            --color-emerald-brand: var(--emerald);
+            --color-emerald-soft: var(--emerald-soft);
+            --color-amber-brand: var(--amber);
+            --color-amber-soft: var(--amber-soft);
+            --color-purple-brand: var(--purple);
+            --color-purple-soft: var(--purple-soft);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white font-extrabold font-mono text-lg flex items-center justify-center shadow-lg shrink-0">
+                    &Sigma;&fnof;
+                </div>
+                <div>
+                    <div class="text-[15.5px] font-extrabold text-ink">MSc Computer Science — University Submission Report</div>
+                    <div class="flex flex-wrap gap-1.5 mt-1">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-accent-soft text-accent border border-blue-600/20">
+                            &#127891; Student: Urvi Dineshbhai Bhatti
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono bg-emerald-soft text-emerald-brand border border-emerald-600/25">
+                            &#128196; Enrollment No: 2878059
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex flex-wrap gap-1 no-print" aria-label="Report Sections">
+                <a href="#sec-intro" class="text-ink-secondary text-xs font-semibold px-2.5 py-1.5 rounded-lg transition hover:bg-accent-soft hover:text-accent">Introduction</a>
+                <a href="#sec-arch" class="text-ink-secondary text-xs font-semibold px-2.5 py-1.5 rounded-lg transition hover:bg-accent-soft hover:text-accent">Architecture</a>
+                <a href="#sec-modules" class="text-ink-secondary text-xs font-semibold px-2.5 py-1.5 rounded-lg transition hover:bg-accent-soft hover:text-accent">Modules</a>
+                <a href="#sec-testing" class="text-ink-secondary text-xs font-semibold px-2.5 py-1.5 rounded-lg transition hover:bg-accent-soft hover:text-accent">Testing</a>
+                <a href="#sec-app-setup" class="text-ink-secondary text-xs font-semibold px-2.5 py-1.5 rounded-lg transition hover:bg-accent-soft hover:text-accent">App Setup &amp; Install</a>
+                <a href="#sec-conclusion" class="text-ink-secondary text-xs font-semibold px-2.5 py-1.5 rounded-lg transition hover:bg-accent-soft hover:text-accent">Conclusion</a>
+            </nav>
+
+            <div class="flex gap-2 items-center no-print">
+                <button id="installAppBtn" class="btn-ui hidden bg-emerald-soft text-emerald-brand border-emerald-600/30" onclick="installPWA()">&#128242; Install App</button>
+                <button class="btn-ui" id="themeBtn" onclick="toggleTheme()">&#127769; Dark Mode</button>
+                <button class="btn-ui btn-ui-primary" onclick="window.print()">&#128424; Print / Save PDF</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Academic Title Banner -->
+    <div class="bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-700 text-white py-12 px-6 border-b-4 border-cyan-500">
+        <div class="max-w-7xl mx-auto">
+            <div class="inline-block bg-white/15 border border-white/30 px-3.5 py-1 rounded-full text-[11.5px] font-bold tracking-wider uppercase mb-3.5">
+                University Project &amp; Internship Technical Report
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
+                MSc Computer Science — Computational Calculator Suite
+            </h1>
+            <p class="max-w-3xl text-[15.5px] text-sky-100 mb-7 leading-relaxed">
+                Complete technical documentation, Tailwind CSS design system, module analysis, verification benchmarks, and step-by-step app installation &amp; configuration guide for <code class="bg-slate-900/65 border border-sky-300/45 text-sky-300 px-2 py-0.5 rounded text-[13.5px] font-semibold">UrviBhatti_Calculator_Website_001.html</code>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-slate-900/55 border border-white/20 rounded-xl px-4 py-3.5">
+                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-blue-300 mb-1">Student Name</label>
+                    <span class="text-[14.5px] font-bold text-white">Urvi Dineshbhai Bhatti</span>
+                </div>
+                <div class="bg-slate-900/55 border border-white/20 rounded-xl px-4 py-3.5">
+                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-blue-300 mb-1">Enrollment Number</label>
+                    <span class="text-[14.5px] font-bold text-white font-mono">2878059</span>
+                </div>
+                <div class="bg-slate-900/55 border border-white/20 rounded-xl px-4 py-3.5">
+                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-blue-300 mb-1">Program</label>
+                    <span class="text-[14.5px] font-bold text-white">MSc Computer Science</span>
+                </div>
+                <div class="bg-slate-900/55 border border-white/20 rounded-xl px-4 py-3.5">
+                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-blue-300 mb-1">Project File</label>
+                    <span class="text-[14.5px] font-bold text-white break-all">UrviBhatti_Calculator_Website_001.html</span>
+                </div>
+                <div class="bg-slate-900/55 border border-white/20 rounded-xl px-4 py-3.5">
+                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-blue-300 mb-1">University / Department</label>
+                    <span class="text-[14.5px] font-bold text-white">Department of Computer Science</span>
+                </div>
+                <div class="bg-slate-900/55 border border-white/20 rounded-xl px-4 py-3.5">
+                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-blue-300 mb-1">Submission Date</label>
+                    <span class="text-[14.5px] font-bold text-white">December 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-6 pt-7 pb-14">
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+            <div class="bg-surface border border-border-main rounded-xl p-5 shadow-sm">
+                <div class="font-mono text-2xl font-extrabold text-accent">6</div>
+                <div class="text-xs font-semibold text-ink-secondary mt-0.5">Integrated Computational Modules</div>
+            </div>
+            <div class="bg-surface border border-border-main rounded-xl p-5 shadow-sm">
+                <div class="font-mono text-2xl font-extrabold text-accent">Tailwind v4.3</div>
+                <div class="text-xs font-semibold text-ink-secondary mt-0.5">Single-File Utility &amp; Fallback CSS</div>
+            </div>
+            <div class="bg-surface border border-border-main rounded-xl p-5 shadow-sm">
+                <div class="font-mono text-2xl font-extrabold text-accent">64-Bit</div>
+                <div class="text-xs font-semibold text-ink-secondary mt-0.5">BigInt ALU &amp; IEEE-754 Precision</div>
+            </div>
+            <div class="bg-surface border border-border-main rounded-xl p-5 shadow-sm">
+                <div class="font-mono text-2xl font-extrabold text-accent">3 Platforms</div>
+                <div class="text-xs font-semibold text-ink-secondary mt-0.5">PWA, Desktop (.exe/.dmg), Android (.apk)</div>
+            </div>
+        </div>
+
+        <!-- Section 1: Introduction & Objectives -->
+        <section id="sec-intro" class="report-card">
+            <div class="sec-header">
+                <span class="sec-badge">01</span>
+                <h2 class="text-xl font-extrabold text-ink m-0">Project Overview &amp; Objectives</h2>
+            </div>
+            <p class="text-sm text-ink-secondary mb-3.5">
+                The <strong class="text-ink">MSc Computer Science — Computational Calculator Suite</strong> is a portable, single-file web application designed to unify core mathematical, algorithmic, and computer architecture utilities into a single browser-based academic environment. Styled with Tailwind CSS utility classes and built-in fallback CSS variables, the system renders properly both online and offline.
+            </p>
+            <div class="bg-accent-soft border-l-4 border-accent rounded-r-xl p-4 my-4 text-sm text-ink">
+                <strong>Primary Engineering Goal:</strong> Provide postgraduate computer science students and evaluators with a secure, Content Security Policy (CSP) compliant computational suite that replaces unsafe dynamic code execution (<code>eval()</code> / <code>new Function()</code>) with deterministic custom recursive-descent parsers and native binary data structures.
+            </div>
+            <ul class="list-disc ml-5 space-y-2 text-sm text-ink-secondary">
+                <li><strong class="text-ink">Unified Multi-Domain Workbench:</strong> Combines six specialized calculators—Scientific Arithmetic, 64-Bit Programmer ALU, 2D Function Grapher &amp; Calculus, Matrix &amp; Linear Algebra, Discrete Mathematics &amp; Solvers, and CS Diagnostics.</li>
+                <li><strong class="text-ink">Auditability &amp; Reproducibility:</strong> Includes a persistent <strong class="text-ink">Computation Audit Tape</strong> sidebar backed by <code>localStorage</code> with one-click result recall and plain-text (<code>.TXT</code>) export containing student metadata.</li>
+                <li><strong class="text-ink">Single-File App Readiness:</strong> Embeds an inline PWA Web App Manifest so the HTML file can be installed natively onto desktop and mobile home screens once served over HTTPS or localhost.</li>
+            </ul>
+        </section>
+
+        <!-- Section 2: System Architecture -->
+        <section id="sec-arch" class="report-card">
+            <div class="sec-header">
+                <span class="sec-badge">02</span>
+                <h2 class="text-xl font-extrabold text-ink m-0">System Architecture &amp; Core Algorithms</h2>
+            </div>
+            <p class="text-sm text-ink-secondary mb-4">
+                The application follows a modular three-tier client-side architecture encapsulated within a clean, single-file Tailwind CSS codebase:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-surface-alt border border-border-main rounded-2xl p-4">
+                    <span class="inline-block font-mono text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-accent-soft text-accent mb-2">Layer 01 &bull; Tailwind UI System</span>
+                    <h3 class="text-base font-bold text-ink mb-1.5">Responsive Dual-Theme Interface</h3>
+                    <p class="text-[13.5px] text-ink-secondary m-0">Maps CSS custom properties (<code>:root</code> and <code>[data-theme="dark"]</code>) into Tailwind v4 <code>@theme</code> tokens with offline fallback rules for seamless Light/Dark switching and print-ready layouts.</p>
+                </div>
+                <div class="bg-surface-alt border border-border-main rounded-2xl p-4">
+                    <span class="inline-block font-mono text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-accent-soft text-accent mb-2">Layer 02 &bull; Parsers &amp; Math Core</span>
+                    <h3 class="text-base font-bold text-ink mb-1.5">Recursive-Descent &amp; Binary Engines</h3>
+                    <p class="text-[13.5px] text-ink-secondary m-0">Implements <code>evalMathExpression()</code> with lexical tokenization, implicit multiplication injection (<code>2x</code>, <code>2pi</code>), right-associative exponentiation, <code>BigInt</code> bitmasking, and <code>DataView</code> IEEE-754 inspection.</p>
+                </div>
+                <div class="bg-surface-alt border border-border-main rounded-2xl p-4">
+                    <span class="inline-block font-mono text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-accent-soft text-accent mb-2">Layer 03 &bull; App &amp; Audit State</span>
+                    <h3 class="text-base font-bold text-ink mb-1.5">Offline Persistence &amp; PWA Shell</h3>
+                    <p class="text-[13.5px] text-ink-secondary m-0">Captures up to 50 timestamped calculations in <code>localStorage</code>, exports audit logs, and dynamically registers a Web Manifest for standalone desktop/mobile app installation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Module Explanations & Interactive Explorer -->
+        <section id="sec-modules" class="report-card">
+            <div class="sec-header">
+                <span class="sec-badge">03</span>
+                <h2 class="text-xl font-extrabold text-ink m-0">Overview &amp; Detailed Analysis of the 6 Computational Modules</h2>
+            </div>
+            <p class="text-sm text-ink-secondary mb-5">
+                Each tab in the web application addresses a distinct branch of postgraduate computer science and applied mathematics:
+            </p>
+
+            <!-- At-a-Glance Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                <div class="bg-surface-alt border border-border-main border-t-4 border-t-accent rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-accent-soft text-accent">MODULE 01</span>
+                            <span class="text-[11px] text-ink-muted font-mono">Algebra &amp; Trig</span>
+                        </div>
+                        <h3 class="text-[15.5px] font-extrabold text-ink mb-2">Standard &amp; Scientific Calculator</h3>
+                        <p class="text-[13.5px] text-ink-secondary mb-3">Handles everyday arithmetic alongside trigonometry (DEG/RAD), inverse &amp; hyperbolic functions, logarithms, factorials, powers, roots, combinatorics (<code>nPr</code>, <code>nCr</code>), and memory registers.</p>
+                    </div>
+                    <div class="text-xs text-ink bg-surface border border-border-main rounded-lg p-2.5">
+                        <strong>Academic Purpose:</strong> Safe recursive-descent expression parsing with operator precedence and IEEE-754 precision.
+                    </div>
+                </div>
+
+                <div class="bg-surface-alt border border-border-main border-t-4 border-t-cyan-600 rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-accent-soft text-cyan-brand">MODULE 02</span>
+                            <span class="text-[11px] text-ink-muted font-mono">Computer Architecture</span>
+                        </div>
+                        <h3 class="text-[15.5px] font-extrabold text-ink mb-2">Programmer &amp; Bitwise ALU</h3>
+                        <p class="text-[13.5px] text-ink-secondary mb-3">Simulates a 64-bit ALU with live HEX, DEC, OCT, and BIN conversion, selectable word widths (8/16/32/64-bit), Signed Two's Complement mode, bitwise gates, and a clickable 32-bit register.</p>
+                    </div>
+                    <div class="text-xs text-ink bg-surface border border-border-main rounded-lg p-2.5">
+                        <strong>Academic Purpose:</strong> Visualizes low-level register manipulation, bitmasking, logical shifts, and signed overflow.
+                    </div>
+                </div>
+
+                <div class="bg-surface-alt border border-border-main border-t-4 border-t-emerald-600 rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-emerald-soft text-emerald-brand">MODULE 03</span>
+                            <span class="text-[11px] text-ink-muted font-mono">Numerical Methods</span>
+                        </div>
+                        <h3 class="text-[15.5px] font-extrabold text-ink mb-2">2D Function Grapher &amp; Calculus</h3>
+                        <p class="text-[13.5px] text-ink-secondary mb-3">Plots dual curves <code>f(x)</code> and <code>g(x)</code> on a zoomable High-DPI HTML5 Canvas alongside a calculus workbench for first derivatives, definite integrals, and root finding.</p>
+                    </div>
+                    <div class="text-xs text-ink bg-surface border border-border-main rounded-lg p-2.5">
+                        <strong>Academic Purpose:</strong> Central Difference, Composite Simpson's 1/3 Rule, and Newton-Raphson iteration.
+                    </div>
+                </div>
+
+                <div class="bg-surface-alt border border-border-main border-t-4 border-t-purple-600 rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-purple-soft text-purple-brand">MODULE 04</span>
+                            <span class="text-[11px] text-ink-muted font-mono">Linear Algebra</span>
+                        </div>
+                        <h3 class="text-[15.5px] font-extrabold text-ink mb-2">Matrix &amp; Linear Algebra Engine</h3>
+                        <p class="text-[13.5px] text-ink-secondary mb-3">Supports <code>2&times;2</code> and <code>3&times;3</code> matrices with presets, computing addition, subtraction, multiplication, determinant, transpose, trace, inverse <code>A⁻¹</code>, and eigenvalues.</p>
+                    </div>
+                    <div class="text-xs text-ink bg-surface border border-border-main rounded-lg p-2.5">
+                        <strong>Academic Purpose:</strong> Automates linear transformations, singularity checks, and spectral analysis.
+                    </div>
+                </div>
+
+                <div class="bg-surface-alt border border-border-main border-t-4 border-t-cyan-600 rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-accent-soft text-cyan-brand">MODULE 05</span>
+                            <span class="text-[11px] text-ink-muted font-mono">Cryptography &amp; Algebra</span>
+                        </div>
+                        <h3 class="text-[15.5px] font-extrabold text-ink mb-2">Discrete Math &amp; Equation Solvers</h3>
+                        <p class="text-[13.5px] text-ink-secondary mb-3">Computes GCD, LCM, prime factorization, Euler's Totient <code>&phi;(A)</code>, modular exponentiation <code>A^B mod M</code>, quadratic roots, and <code>2&times;2</code> linear systems via Cramer's Rule.</p>
+                    </div>
+                    <div class="text-xs text-ink bg-surface border border-border-main rounded-lg p-2.5">
+                        <strong>Academic Purpose:</strong> Bridges discrete number theory and RSA cryptographic foundations with root-finding.
+                    </div>
+                </div>
+
+                <div class="bg-surface-alt border border-border-main border-t-4 border-t-amber-600 rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-soft text-amber-brand">MODULE 06</span>
+                            <span class="text-[11px] text-ink-muted font-mono">CS Diagnostics</span>
+                        </div>
+                        <h3 class="text-[15.5px] font-extrabold text-ink mb-2">Stats, IEEE-754 &amp; Logic Gates</h3>
+                        <p class="text-[13.5px] text-ink-secondary mb-3">Integrates descriptive statistics, a live 32-bit IEEE-754 float binary/hex inspector, a Boolean truth-table generator, and a Big-O complexity &amp; storage unit converter.</p>
+                    </div>
+                    <div class="text-xs text-ink bg-surface border border-border-main rounded-lg p-2.5">
+                        <strong>Academic Purpose:</strong> Connects statistical analysis, IEEE-754 hardware layout, digital logic, and Big-O complexity.
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-sm text-ink-secondary mb-3"><strong class="text-ink">Interactive Technical Breakdown:</strong> Select any module tab below to inspect implementation details and verified examples:</p>
+
+            <div class="flex flex-wrap gap-2 mb-4 no-print" id="modTabBar">
+                <button class="mod-tab-btn active" onclick="showModule(0)">1. Standard &amp; Scientific</button>
+                <button class="mod-tab-btn" onclick="showModule(1)">2. Programmer &amp; Bitwise ALU</button>
+                <button class="mod-tab-btn" onclick="showModule(2)">3. 2D Grapher &amp; Calculus</button>
+                <button class="mod-tab-btn" onclick="showModule(3)">4. Matrix &amp; Linear Algebra</button>
+                <button class="mod-tab-btn" onclick="showModule(4)">5. Discrete Math &amp; Solvers</button>
+                <button class="mod-tab-btn" onclick="showModule(5)">6. Stats, IEEE-754 &amp; Logic</button>
+            </div>
+
+            <div class="bg-surface-alt border border-border-main border-l-4 border-l-accent rounded-2xl p-6" id="modViewerBox"></div>
+        </section>
+
+        <!-- Section 4: Verification & Test Suite -->
+        <section id="sec-testing" class="report-card">
+            <div class="sec-header">
+                <span class="sec-badge">04</span>
+                <h2 class="text-xl font-extrabold text-ink m-0">Verification &amp; Test Suite Results</h2>
+            </div>
+            <p class="text-sm text-ink-secondary mb-3.5">
+                Each module was validated against analytical benchmarks, boundary conditions, and built-in worked examples:
+            </p>
+            <div class="overflow-x-auto border border-border-main rounded-xl">
+                <table class="w-full border-collapse text-left text-[13.5px]">
+                    <thead>
+                        <tr class="bg-surface-alt text-accent font-bold border-b border-border-main">
+                            <th class="py-3 px-3.5">Module</th>
+                            <th class="py-3 px-3.5">Test Case / Expression</th>
+                            <th class="py-3 px-3.5">Computational Method</th>
+                            <th class="py-3 px-3.5">Verified Output</th>
+                            <th class="py-3 px-3.5">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border-main text-ink-secondary">
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-ink">1. Scientific</td>
+                            <td class="py-2.5 px-3.5"><code>sin(30) + cos(60)</code>; <code>6 nCr 2</code></td>
+                            <td class="py-2.5 px-3.5">DEG-to-RAD &amp; combinatorics</td>
+                            <td class="py-2.5 px-3.5"><code>1</code> and <code>15</code></td>
+                            <td class="py-2.5 px-3.5"><span class="inline-block bg-emerald-soft text-emerald-brand font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-ink">2. Programmer ALU</td>
+                            <td class="py-2.5 px-3.5"><code>DEC 255</code>; <code>HEX AF AND 0F</code>; <code>5 &lt;&lt; 2</code></td>
+                            <td class="py-2.5 px-3.5">64-bit <code>BigInt</code> bitmasking &amp; shifts</td>
+                            <td class="py-2.5 px-3.5"><code>FF</code>; <code>F (15)</code>; <code>DEC: 20</code></td>
+                            <td class="py-2.5 px-3.5"><span class="inline-block bg-emerald-soft text-emerald-brand font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-ink">3. Calculus</td>
+                            <td class="py-2.5 px-3.5"><code>f(x) = x^3 - 3*x</code> at <code>x₀=2</code>, <code>[0,2]</code></td>
+                            <td class="py-2.5 px-3.5">Central Diff, Simpson's 1/3, Newton</td>
+                            <td class="py-2.5 px-3.5"><code>f'(2)=9</code>, <code>Area=-2</code>, <code>x&approx;1.73205</code></td>
+                            <td class="py-2.5 px-3.5"><span class="inline-block bg-emerald-soft text-emerald-brand font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-ink">4. Matrix Engine</td>
+                            <td class="py-2.5 px-3.5"><code>A = [[2, 1], [1, 2]]</code></td>
+                            <td class="py-2.5 px-3.5">Laplace det, adjugate inverse, eigenvalues</td>
+                            <td class="py-2.5 px-3.5"><code>det=3</code>, <code>tr=4</code>, <code>&lambda;=3,1</code></td>
+                            <td class="py-2.5 px-3.5"><span class="inline-block bg-emerald-soft text-emerald-brand font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-ink">5. Discrete Math</td>
+                            <td class="py-2.5 px-3.5"><code>A=84, B=30, M=17</code>; <code>x² - 5x + 6 = 0</code></td>
+                            <td class="py-2.5 px-3.5">Euclidean GCD, Totient, Cramer's Rule</td>
+                            <td class="py-2.5 px-3.5"><code>GCD=6, &phi;=24, Mod=1</code>; <code>x=3,2</code></td>
+                            <td class="py-2.5 px-3.5"><span class="inline-block bg-emerald-soft text-emerald-brand font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3.5 font-bold text-ink">6. CS Diagnostics</td>
+                            <td class="py-2.5 px-3.5"><code>[10, 20, 20, 30]</code>; Float <code>-13.625</code></td>
+                            <td class="py-2.5 px-3.5">Sample/Pop variance, <code>DataView</code> Float32</td>
+                            <td class="py-2.5 px-3.5"><code>Mean=20, &sigma;=7.071</code>; <code>0xC15A0000</code></td>
+                            <td class="py-2.5 px-3.5"><span class="inline-block bg-emerald-soft text-emerald-brand font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">PASS</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: Complete Step-by-Step App Installation & Configuration Guide -->
+        <section id="sec-app-setup" class="report-card">
+            <div class="sec-header">
+                <span class="sec-badge">05</span>
+                <h2 class="text-xl font-extrabold text-ink m-0">Complete Step-by-Step App Installation &amp; Configuration Guide</h2>
+            </div>
+            <p class="text-sm text-ink-secondary mb-4">
+                Select a deployment target below to view complete, copy-pasteable configuration files and terminal commands for turning your HTML suite into an installable application:
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-4 no-print" id="setupTabBar">
+                <button class="setup-tab-btn active" onclick="showSetup(0)">1. Progressive Web App (PWA — All Devices)</button>
+                <button class="setup-tab-btn" onclick="showSetup(1)">2. Desktop App (Electron — .exe / .dmg)</button>
+                <button class="setup-tab-btn" onclick="showSetup(2)">3. Android Mobile App (Capacitor — .apk)</button>
+                <button class="setup-tab-btn" onclick="showSetup(3)">4. Offline Tailwind CSS Production Build</button>
+            </div>
+
+            <div class="bg-surface-alt border border-border-main border-l-4 border-l-emerald-600 rounded-2xl p-6" id="setupViewerBox"></div>
+        </section>
+
+        <!-- Section 6: Conclusion -->
+        <section id="sec-conclusion" class="report-card">
+            <div class="sec-header">
+                <span class="sec-badge">06</span>
+                <h2 class="text-xl font-extrabold text-ink m-0">Conclusion &amp; Key Learning Outcomes</h2>
+            </div>
+            <p class="text-sm text-ink-secondary mb-3.5">
+                Developing the <strong class="text-ink">Computational Calculator Suite</strong> demonstrated how theoretical computer science concepts—formal language parsing, floating-point representation, discrete number theory, and numerical approximation—can be engineered into an intuitive, installable Tailwind CSS application.
+            </p>
+            <ul class="list-disc ml-5 space-y-2 text-sm text-ink-secondary">
+                <li><strong class="text-ink">Compiler &amp; Formal Grammar Implementation:</strong> Designing recursive-descent parsers for algebraic and Boolean grammars eliminated security vulnerabilities associated with dynamic evaluation while supporting rich syntax features like implicit multiplication.</li>
+                <li><strong class="text-ink">Hardware Data Representation:</strong> Combining <code>BigInt</code> word-size masking with <code>DataView</code> IEEE-754 bit extraction provided accurate low-level hardware simulation directly inside standard browser runtimes.</li>
+                <li><strong class="text-ink">Cross-Platform App Delivery:</strong> Wrapping zero-dependency client-side web applications with PWA manifests, Electron, or Capacitor enables seamless offline deployment across desktop and mobile operating systems.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="bg-surface border-t border-border-main text-center py-4 px-4 text-xs text-ink-muted">
+        MSc Computer Science Submission Report &bull; Student: <strong class="text-ink">Urvi Dineshbhai Bhatti</strong> &bull; Enrollment No: <strong class="text-ink">2878059</strong>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. INLINE PWA MANIFEST (Single-File Installable App Support)
+        // =========================================================================
+        (function setupSingleFilePWA() {
+            const svgIcon = encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs>
+                    <rect width="512" height="512" rx="110" fill="url(#g)"/>
+                    <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="monospace" font-weight="800" font-size="220">&Sigma;&fnof;</text>
+                </svg>`
+            );
+            const manifest = {
+                name: "MSc CS Computational Calculator Suite",
+                short_name: "CS Calc Suite",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#090d16",
+                theme_color: "#2563eb",
+                icons: [{
+                    src: `data:image/svg+xml,${svgIcon}`,
+                    sizes: "512x512",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                }]
+            };
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+            document.head.appendChild(link);
+        })();
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('installAppBtn');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            document.getElementById('installAppBtn').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 2. MODULE EXPLORER DATA
+        // =========================================================================
+        const moduleDetails = [
+            {
+                title: "Module 1: Standard & Scientific Calculator",
+                desc: "IEEE-754 double-precision scientific calculator supporting DEG/RAD angle modes, 2nd inverse trigonometry, hyperbolic functions, logarithms, combinatorics (nPr, nCr), memory registers (MC, MR, M+, M-, MS), Ans recall, and a post-calculation reset helper banner.",
+                specs: [
+                    "Recursive-descent parser handles operator precedence, implicit multiplication, and auto-closes unclosed parentheses.",
+                    "Dedicated error detection for Division by Zero and mathematical Domain Errors (e.g., sqrt(-1), 171!).",
+                    "Keyboard shortcuts: 0-9, + - * / ^ ( ), Enter (=), Delete (CE), and Escape (AC)."
+                ],
+                examples: [
+                    { name: "Trigonometry (DEG)", expr: "sin(30) + cos(60)", out: "1" },
+                    { name: "Combinatorics", expr: "6 nCr 2", out: "15" },
+                    { name: "Logarithm & Power", expr: "log10(1000) + 2^5", out: "35" }
+                ]
+            },
+            {
+                title: "Module 2: Programmer & Bitwise ALU",
+                desc: "64-bit Computer Architecture Arithmetic Logic Unit implemented with JavaScript BigInt. Synchronizes HEX, DEC, OCT, and 4-bit grouped BIN representations in real time alongside a clickable 32-bit flip register.",
+                specs: [
+                    "Supports QWORD (64-bit), DWORD (32-bit), WORD (16-bit), and BYTE (8-bit) word widths.",
+                    "Toggles between Signed (Two's Complement) and Unsigned integer views.",
+                    "Bitwise gates (AND, OR, XOR, NOT, NAND, NOR), logical shifts (<< 1, >> 1), and automatic radix-aware key disabling."
+                ],
+                examples: [
+                    { name: "Base Conversion", expr: "DEC 255", out: "HEX: FF | OCT: 377 | BIN: 1111 1111" },
+                    { name: "Bitwise Masking", expr: "HEX AF AND 0F", out: "HEX: F (DEC: 15)" },
+                    { name: "Logical Left Shift", expr: "DEC 5 << 1 (twice)", out: "DEC: 20 (BIN: 0001 0100)" }
+                ]
+            },
+            {
+                title: "Module 3: 2D Function Grapher & Numerical Calculus",
+                desc: "High-DPI HTML5 Canvas function plotter rendering dual curves f(x) and g(x) with interactive zoom controls and a three-tool numerical calculus workbench.",
+                specs: [
+                    "Central-difference numerical derivative f'(x₀) with step size h = 1e-6.",
+                    "Composite Simpson's 1/3 Rule definite integral over [a, b] using n = 200 subintervals.",
+                    "Newton-Raphson iterative root solver (up to 50 iterations, convergence tolerance 1e-10)."
+                ],
+                examples: [
+                    { name: "Derivative (f(x) = x^3 - 3*x)", expr: "x₀ = 2", out: "f'(2) = 9" },
+                    { name: "Definite Integral", expr: "a = 0, b = 2", out: "Area = -2" },
+                    { name: "Newton-Raphson Root", expr: "Guess x₀ = 1.5", out: "x ≈ 1.7320508" }
+                ]
+            },
+            {
+                title: "Module 4: Matrix & Linear Algebra Engine",
+                desc: "Interactive 2×2 and 3×3 matrix computation engine with quick-fill presets (Identity I, Random Rnd, Zero 0) for binary matrix operations and unary decompositions.",
+                specs: [
+                    "Computes A + B, A − B, and A × B matrix multiplication.",
+                    "Calculates determinant det(A), Transpose(A), Trace(A), and cofactor/adjugate Inverse(A) with singularity checks.",
+                    "Computes real and complex conjugate eigenvalues (λ₁, λ₂) for 2×2 matrices."
+                ],
+                examples: [
+                    { name: "Determinant & Trace", expr: "A = [[2, 1], [1, 2]]", out: "det(A) = 3 | tr(A) = 4" },
+                    { name: "Inverse Matrix A⁻¹", expr: "A = [[2, 1], [1, 2]]", out: "[ 0.6667  -0.3333 ] / [ -0.3333  0.6667 ]" },
+                    { name: "Eigenvalues", expr: "A = [[2, 1], [1, 2]]", out: "λ₁ = 3, λ₂ = 1" }
+                ]
+            },
+            {
+                title: "Module 5: Discrete Math & Equation Solvers",
+                desc: "Number theory analyzer and algebraic equation solver suite covering Euclidean algorithms, modular arithmetic, quadratic equations, and 2×2 linear systems.",
+                specs: [
+                    "Computes GCD, LCM, primality testing, prime factorization, Euler's Totient φ(A), and BigInt modular exponentiation A^B mod M.",
+                    "Quadratic solver handles real, repeated, and complex conjugate roots via discriminant Δ = b² − 4ac.",
+                    "2×2 Linear System solver applies Cramer's Rule and identifies parallel or dependent equations."
+                ],
+                examples: [
+                    { name: "Number Theory", expr: "A=84, B=30, M=17", out: "GCD=6, LCM=420, φ(84)=24, Mod=1" },
+                    { name: "Quadratic Roots", expr: "x² - 5x + 6 = 0", out: "Δ = 1 → x₁ = 3, x₂ = 2" },
+                    { name: "Cramer's Rule System", expr: "2x+3y=8, 5x−y=3", out: "x = 1, y = 2" }
+                ]
+            },
+            {
+                title: "Module 6: Stats, IEEE-754 & Logic Gates",
+                desc: "Computer science diagnostics module integrating descriptive statistics, 32-bit IEEE-754 floating-point inspection, Boolean truth table generation, Big-O complexity analysis, and SI/IEC storage conversion.",
+                specs: [
+                    "Computes Count, Sum, Mean, Median, Mode, Range, Population Std Dev (σ), and Sample Std Dev (s).",
+                    "Uses ArrayBuffer and DataView to inspect exact 32-bit Sign, 8-bit Biased Exponent, 23-bit Mantissa, and Hex.",
+                    "Custom CSP-safe Boolean parser generates truth tables for A, B, C using AND, OR, NOT, XOR."
+                ],
+                examples: [
+                    { name: "Dataset Statistics", expr: "10, 20, 20, 30", out: "N=4, Mean=20, Median=20, σ=7.07107" },
+                    { name: "IEEE-754 Float32", expr: "-13.625", out: "Hex: 0xC15A0000 | Sign: 1 | Exp: 10000010 (2³)" },
+                    { name: "Boolean Truth Table", expr: "(A AND B) OR (NOT C)", out: "8-row truth table (5 true outputs)" }
+                ]
+            }
+        ];
+
+        function showModule(index) {
+            document.querySelectorAll('.mod-tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+            const m = moduleDetails[index];
+            document.getElementById('modViewerBox').innerHTML = `
+                <h3 class="text-[17.5px] font-bold text-ink mb-2">${m.title}</h3>
+                <p class="text-sm text-ink-secondary mb-0">${m.desc}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3.5">
+                    <div class="bg-surface border border-border-main rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-accent mb-2.5">Implementation &amp; Features</h4>
+                        <ul class="list-disc ml-5 space-y-1.5 text-[13.5px] text-ink-secondary">
+                            ${m.specs.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-surface border border-border-main rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-accent mb-2.5">Verified Worked Examples</h4>
+                        ${m.examples.map(e => `
+                            <div class="bg-input border border-border-main rounded-lg px-3 py-2 font-mono text-xs mb-2 text-ink">
+                                <strong>${e.name}:</strong> ${e.expr}<br>
+                                Expected Output: <span class="text-emerald-brand font-bold">${e.out}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 3. INTERACTIVE APP SETUP & CONFIGURATION STEPS
+        // =========================================================================
+        const setupGuides = [
+            {
+                title: "Option 1: Progressive Web App (PWA) — Windows, macOS, Android & iOS",
+                summary: "Recommended fastest method. Allows users to install your calculator and report directly from any modern browser onto their desktop or mobile home screen with 100% offline support.",
+                steps: [
+                    {
+                        stepTitle: "Step 1: Organize Your Project Folder",
+                        detail: "Create a folder named <code>msc-calculator-app</code> and place both HTML files inside: rename <code>UrviBhatti_Calculator_Website_001.html</code> to <code>index.html</code> (main launcher) and save this report as <code>report.html</code>.",
+                        code: null
+                    },
+                    {
+                        stepTitle: "Step 2: Create the Offline Service Worker (sw.js)",
+                        detail: "Save a file named <code>sw.js</code> in the same folder to cache all pages for offline access:",
+                        code: `const CACHE_NAME = 'urvi-msc-calc-v1';
+const ASSETS = ['./', './index.html', './report.html'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+});
+
+self.addEventListener('fetch', (e) => {
+  e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request)));
+});`
+                    },
+                    {
+                        stepTitle: "Step 3: Register sw.js in Both HTML Files",
+                        detail: "Add this snippet right before the closing <code>&lt;/body&gt;</code> tag of <code>index.html</code> and <code>report.html</code>:",
+                        code: `<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+  }
+<\/script>`
+                    },
+                    {
+                        stepTitle: "Step 4: Host Over HTTPS & Click 'Install App'",
+                        detail: "Drag-and-drop your <code>msc-calculator-app</code> folder onto <a href='https://app.netlify.com/drop' target='_blank' rel='noopener noreferrer' class='text-accent font-bold underline'>app.netlify.com/drop</a> (or enable GitHub Pages). Open the generated <code>https://</code> link and click <strong>Install App</strong> in Chrome/Edge, or tap <strong>Share &rarr; Add to Home Screen</strong> on iOS/Android.",
+                        code: null
+                    }
+                ]
+            },
+            {
+                title: "Option 2: Standalone Desktop App (.exe / .dmg) via Electron",
+                summary: "Packages your HTML files into a native, double-clickable desktop application installer for Windows (Setup.exe) or macOS (.dmg). Requires Node.js LTS installed.",
+                steps: [
+                    {
+                        stepTitle: "Step 1: Initialize Node Project & Install Electron",
+                        detail: "Open a terminal inside your <code>msc-calculator-app</code> folder and run:",
+                        code: `npm init -y
+npm install --save-dev electron electron-builder`
+                    },
+                    {
+                        stepTitle: "Step 2: Create Desktop Window Controller (main.js)",
+                        detail: "Create <code>main.js</code> in the project root to launch your calculator in a native desktop window:",
+                        code: `const { app, BrowserWindow } = require('electron');
+const path = require('path');
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1280,
+    height: 860,
+    title: 'MSc CS — Computational Calculator Suite',
+    webPreferences: { contextIsolation: true, nodeIntegration: false }
+  });
+  win.setMenuBarVisibility(false);
+  win.loadFile(path.join(__dirname, 'index.html'));
+}
+
+app.whenReady().then(createWindow);
+app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });`
+                    },
+                    {
+                        stepTitle: "Step 3: Configure package.json & Build Installer",
+                        detail: "Set <code>"main": "main.js"</code> and add build scripts to <code>package.json</code>, then run <code>npm run build</code>:",
+                        code: `// Add inside package.json:
+"main": "main.js",
+"scripts": {
+  "start": "electron .",
+  "build": "electron-builder"
+},
+"build": {
+  "appId": "com.urvibhatti.calcsuite",
+  "productName": "CS Calculator Suite",
+  "win": { "target": "nsis" },
+  "mac": { "target": "dmg" }
+}`
+                    }
+                ]
+            },
+            {
+                title: "Option 3: Native Android Mobile App (.apk) via Capacitor",
+                summary: "Wraps your web directory into a native Android Studio project so you can compile and distribute an installable .apk file for phones and tablets.",
+                steps: [
+                    {
+                        stepTitle: "Step 1: Move HTML Files into www/ Directory",
+                        detail: "Create a <code>www</code> folder and move <code>index.html</code> and <code>report.html</code> inside it:",
+                        code: `mkdir www
+mv index.html report.html www/`
+                    },
+                    {
+                        stepTitle: "Step 2: Install & Initialize Capacitor",
+                        detail: "Run the following commands in your project root:",
+                        code: `npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android
+npx cap init "CS Calc Suite" "com.urvibhatti.calcsuite" --web-dir="www"
+npx cap add android
+npx cap sync`
+                    },
+                    {
+                        stepTitle: "Step 3: Compile the .apk in Android Studio",
+                        detail: "Launch Android Studio with <code>npx cap open android</code>, wait for Gradle sync, and choose <strong>Build &rarr; Build Bundle(s) / APK(s) &rarr; Build APK(s)</strong> from the top menu to output <code>app-debug.apk</code>.",
+                        code: `npx cap open android`
+                    }
+                ]
+            },
+            {
+                title: "Option 4: Compile Local Minified Tailwind CSS (100% Air-Gapped Offline)",
+                summary: "If packaging with Electron or Capacitor for devices that never connect to the internet, replace the Tailwind CDN script with a locally compiled, minified CSS file.",
+                steps: [
+                    {
+                        stepTitle: "Step 1: Extract CSS & Install Tailwind v4 CLI",
+                        detail: "Copy the contents of this file's <code>&lt;style type="text/tailwindcss"&gt;</code> block into <code>src/app.css</code> (adding <code>@import "tailwindcss";</code> at line 1) and run:",
+                        code: `npm install -D tailwindcss @tailwindcss/cli
+npx @tailwindcss/cli -i ./src/app.css -o ./dist/tailwind.min.css --minify`
+                    },
+                    {
+                        stepTitle: "Step 2: Link Local CSS in HTML <head>",
+                        detail: "Replace the CDN <code>&lt;script&gt;</code> tag with a standard local stylesheet link:",
+                        code: `<link rel="stylesheet" href="./dist/tailwind.min.css">`
+                    }
+                ]
+            }
+        ];
+
+        function showSetup(index) {
+            document.querySelectorAll('.setup-tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+            const s = setupGuides[index];
+            document.getElementById('setupViewerBox').innerHTML = `
+                <h3 class="text-[17.5px] font-bold text-ink mb-1.5">${s.title}</h3>
+                <p class="text-sm text-ink-secondary mb-4">${s.summary}</p>
+                <div class="space-y-4">
+                    ${s.steps.map(st => `
+                        <div class="bg-surface border border-border-main rounded-xl p-4">
+                            <h4 class="text-sm font-bold text-accent mb-1">${st.stepTitle}</h4>
+                            <p class="text-[13.5px] text-ink-secondary ${st.code ? 'mb-2.5' : 'mb-0'}">${st.detail}</p>
+                            ${st.code ? `<pre class="code-block"><code>${st.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            document.getElementById('themeBtn').innerHTML = next === 'dark' ? '&#9728;&#65039; Light Mode' : '&#127769; Dark Mode';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showModule(0);
+            showSetup(0);
+        });
+    </script>
+</body>
+</html>
